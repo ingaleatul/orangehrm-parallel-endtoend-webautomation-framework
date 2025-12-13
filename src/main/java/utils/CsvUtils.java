@@ -11,7 +11,7 @@ public class CsvUtils {
         try(BufferedReader br = new BufferedReader(new FileReader(path))) {
             String line;
             while((line = br.readLine()) != null) {
-                String[] cols = line.split(",(?=([^"]*\"[^"]*\")*[^"]*$)"); // naive split with commas
+                String[] cols = line.split(",(?=([^\"]*\"[^\"]*\")*[^\"]*$)"); // naive split with commas
                 records.add(cols);
             }
         } catch (Exception e) {

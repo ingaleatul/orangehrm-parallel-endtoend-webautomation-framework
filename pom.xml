@@ -8,8 +8,8 @@
   <artifactId>orangehrm-parallel-framework</artifactId>
   <version>1.0-SNAPSHOT</version>
   <properties>
-    <maven.compiler.source>11</maven.compiler.source>
-    <maven.compiler.target>11</maven.compiler.target>
+    <maven.compiler.source>23</maven.compiler.source>
+    <maven.compiler.target>23</maven.compiler.target>
   </properties>
   <dependencies>
     <!-- Selenium -->
@@ -18,15 +18,7 @@
       <artifactId>selenium-java</artifactId>
       <version>4.11.0</version>
     </dependency>
-
-    <!-- TestNG -->
-    <dependency>
-      <groupId>org.testng</groupId>
-      <artifactId>testng</artifactId>
-      <version>7.8.0</version>
-      <scope>test</scope>
-    </dependency>
-
+    
     <!-- WebDriverManager -->
     <dependency>
       <groupId>io.github.bonigarcia</groupId>
@@ -62,14 +54,33 @@
       <version>2.15.2</version>
     </dependency>
 
-    <!-- Apache HttpClient for Jira integration -->
-    <dependency>
-      <groupId>org.apache.httpcomponents.client5</groupId>
-      <artifactId>httpclient5</artifactId>
-      <version>5.2.1</version>
-    </dependency>
+<dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+     <version>1.18.28</version>
+    <scope>provided</scope>
 
+</dependency>
+
+  
+    <dependency>
+      <groupId>org.testng</groupId>
+      <artifactId>testng</artifactId>
+      <version>7.0.0</version>
+    </dependency>
   </dependencies>
+  <!-- Add your dependencies here -->
+
+<dependency>
+
+    <groupId>org.apache.httpcomponents.client5</groupId>
+
+    <artifactId>httpclient5</artifactId>
+
+    <version>5.2</version>
+
+</dependency>
+
 
   <build>
     <plugins>

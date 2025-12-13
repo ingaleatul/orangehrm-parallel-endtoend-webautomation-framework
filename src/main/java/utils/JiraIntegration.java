@@ -6,7 +6,7 @@ import java.util.Map;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
-import org.apache.hc.client5.http.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.core5.http.io.entity.StringEntity;
 
@@ -47,15 +47,15 @@ public class JiraIntegration {
             post.setEntity(new StringEntity(json));
 
             try (var response = client.execute(post)) {
-                int status = response.getCode();
-                String body = new String(response.getEntity().getContent().readAllBytes());
-                if (status >= 200 && status < 300) {
-                    // return response body (contains created issue key)
-                    return body;
-                } else {
-                    System.err.println("Failed to create Jira issue. Status: " + status + " Body: " + body);
-                    return null;
-                }
+            int status = response.getCode();
+            String body = new String(response.getEntity().getContent().readAllBytes());
+            if (status >= 200 && status < 300) {
+                // return response body (contains created issue key)
+                return body;
+            } else {
+                System.err.println("Failed to create Jira issue. Status: " + status + " Body: " + body);
+                return null;
+            }
             }
         } catch (Exception e) {
             e.printStackTrace();

@@ -20,4 +20,30 @@ public class LoginPage {
         enterPassword(pass);
         clickLogin();
     }
+
+    private By errorMsg = By.cssSelector(".oxd-alert-content");
+
+    public boolean isErrorMessageDisplayed(){
+        try {
+            return driver.findElement(errorMsg).isDisplayed();
+        } catch (Exception e){
+            return false;
+        }
+    }
+
+    public String getErrorMessage(){
+        try {
+            return driver.findElement(errorMsg).getText();
+        } catch (Exception e){
+            return "";
+        }
+    }
+
+    public boolean isLoginButtonDisplayed(){
+        try {
+            return driver.findElement(loginBtn).isDisplayed();
+        } catch (Exception e){
+            return false;
+        }
+    }
 }
